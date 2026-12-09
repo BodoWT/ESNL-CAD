@@ -83,10 +83,3 @@ test('un nom de variable qui commence par un chiffre est refusé', () => {
   assert.match(resultat.erreurs[0], /Variable n°1/);
   assert.equal(resultat.commande, '');
 });
-
-test('un nom de variable qui commence par un chiffre est refusé', () => {
-  const resultat = genererCommande({ image: 'nginx:1.30', variables: [{ cle: '1VAR', valeur: 'x' }] });
-  assert.equal(resultat.erreurs.length, 1);
-  assert.match(resultat.erreurs[0], /Variable n°1/);
-  assert.equal(resultat.commande, '');
-});
